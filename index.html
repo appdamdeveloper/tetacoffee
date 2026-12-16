@@ -23,13 +23,13 @@
 }
 :root[data-theme="dark"]{
   --bg:#06201d; --surface:#0a3a34; --ink:#f0f7f4; --muted:#a3bdb4; --line:#1a5249;
-  --brand:#d4af37; --on-brand:#033a35; --accent:#e2bf55; --mint:#d4af37;
+  --brand:#d7b366; --on-brand:#033a35; --accent:#d7b366; --mint:#d7b366;
   --shadow:0 1px 0 rgba(255,255,255,.03),0 10px 28px -14px rgba(0,0,0,.7);
 }
 [hidden]{display:none!important}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.6;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:0 18px 24px}
 .top{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
@@ -41,66 +41,78 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
   -webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat}
 .hello{text-align:center;color:var(--muted);margin:0 0 28px}
 .big{display:flex;align-items:center;gap:16px;width:100%;text-align:right;border:0;border-radius:22px;padding:22px 20px;
-  background:var(--brand);color:var(--on-brand);font-family:var(--f-display);font-size:26px;cursor:pointer;box-shadow:var(--shadow);
+  background:var(--brand);color:var(--on-brand);font-family:var(--f-display);font-size:23.5px;cursor:pointer;box-shadow:var(--shadow);
   transition:transform .12s ease}
 .big:active{transform:scale(.98)}
 .big .ico{flex:none;width:52px;height:52px;border-radius:16px;background:color-mix(in srgb,var(--on-brand) 16%,transparent);display:grid;place-items:center}
 .big svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.big small{display:block;font-family:var(--f-body);font-size:14px;opacity:.8;margin-top:-4px}
+.big small{display:block;font-family:var(--f-body);font-size:12.5px;opacity:.8;margin-top:-4px}
 .spacer{flex:1}
 .install{margin-top:28px;border:1px dashed var(--line);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;
   background:var(--surface);color:var(--ink)}
-.install p{margin:0;flex:1;font-size:15px}
-.link{border:0;background:var(--accent);color:var(--on-brand);font:700 15px var(--f-body);padding:10px 16px;border-radius:12px;cursor:pointer}
+.install p{margin:0;flex:1;font-size:13.5px}
+.link{border:0;background:var(--accent);color:var(--on-brand);font:700 13.5px var(--f-body);padding:10px 16px;border-radius:12px;cursor:pointer}
+.back-btn{border:0;border-radius:999px;background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--accent);transition:transform .12s ease,background .12s ease}
+.back-btn:active{transform:scale(.92)}
+.back-btn svg{stroke-width:2.6}
 .view{display:none}.view.on{display:block}
 .page-head{display:flex;align-items:center;gap:12px;padding:6px 0 18px}
-.page-head h1{font:400 28px var(--f-display);margin:0}
+.page-head h1{font:400 25px var(--f-display);margin:0}
 .empty{border:1px dashed var(--line);border-radius:18px;padding:26px 18px;text-align:center;color:var(--muted);background:var(--surface)}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:9}
 .sheet.on{display:flex}
 .sheet .card{background:var(--surface);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
-.sheet h2{font:400 24px var(--f-display);margin:0 0 8px}
+.sheet h2{font:400 21.5px var(--f-display);margin:0 0 8px}
 .sheet p{margin:0 0 14px;color:var(--muted)}
 
-.add{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:18px;padding:16px;background:var(--brand);color:var(--on-brand);font:400 22px var(--f-display);cursor:pointer;box-shadow:var(--shadow);margin-bottom:16px}
+.add{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:18px;padding:16px;background:var(--brand);color:var(--on-brand);font:400 20px var(--f-display);cursor:pointer;box-shadow:var(--shadow);margin-bottom:16px}
 .add svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
 .add:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
-label{display:block;font-weight:700;margin:14px 0 6px;font-size:15px}
-input{width:100%;font:500 18px var(--f-body);padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:13.5px}
+input{width:100%;font:500 16px var(--f-body);padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 input:focus{outline:3px solid var(--mint);outline-offset:0}
-.hint{font-size:13px;color:var(--muted);margin:4px 0 0}
-.err{color:#d9534f;font-size:14px;min-height:20px;margin:10px 0 0}
+.hint{font-size:11.5px;color:var(--muted);margin:4px 0 0}
+.err{color:#d9534f;font-size:12.5px;min-height:20px;margin:10px 0 0}
 .row{display:flex;gap:10px;margin-top:14px}
 .row .link{flex:1;padding:14px}.row .ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--brand);color:var(--on-brand);padding:12px 20px;border-radius:14px;font-weight:700;z-index:20;display:none}
 .toast.on{display:block}
 
-.tile{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
-.tile h3{font:400 21px var(--f-display);margin:0;overflow-wrap:anywhere}
-.tile .ph{display:inline-block;color:var(--muted);text-decoration:none;direction:ltr;font-size:15px}
-.days{flex:none;text-align:center;min-width:76px;padding:8px 12px;border-radius:14px;font-weight:700;font-size:14px;line-height:1.3;background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--ink)}
-.days b{display:block;font:400 24px var(--f-display);color:var(--accent)}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:18px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden}
+.tile-main{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;cursor:pointer}
+.tile-main:focus-visible{outline:3px solid var(--mint);outline-offset:-3px;border-radius:18px}
+.tile-more{display:none;gap:10px;padding:0 16px 14px}
+.tile.open .tile-more{display:flex}
+.tile.open{border-color:var(--accent)}
+.act{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:14px;font:700 13.5px var(--f-body);text-decoration:none}
+.act svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.act.call{background:var(--brand);color:var(--on-brand)}
+.act.wa{background:#128c7e;color:#fff}
+.tile h3{font:400 19px var(--f-display);margin:0;overflow-wrap:anywhere}
+.tile .ph{display:inline-block;color:var(--muted);text-decoration:none;direction:ltr;font-size:13.5px}
+.days{flex:none;text-align:center;min-width:76px;padding:8px 12px;border-radius:14px;font-weight:700;font-size:12.5px;line-height:1.3;background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--ink)}
+.days b{display:block;font:400 21.5px var(--f-display);color:var(--accent)}
 
-.loc{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:transparent;color:var(--accent);font:700 16px var(--f-body);cursor:pointer}
+.loc{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:transparent;color:var(--accent);font:700 14.5px var(--f-body);cursor:pointer}
 .loc svg,.map svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .loc.done{background:color-mix(in srgb,var(--brand) 16%,transparent)}
-.map{display:inline-flex;align-items:center;gap:4px;margin-top:6px;margin-inline-end:12px;color:var(--accent);font-weight:700;font-size:14px;text-decoration:none}
+.map{display:inline-flex;align-items:center;gap:4px;margin-top:6px;margin-inline-end:12px;color:var(--accent);font-weight:700;font-size:12.5px;text-decoration:none}
 .map svg{width:16px;height:16px}
-.tile>div:first-child{flex:1;min-width:0}
+.tile-main>div:first-child{flex:1;min-width:0}
 .tile .edit{width:40px;height:40px;border-radius:12px;flex:none}
 .tile .edit svg{width:19px;height:19px}
 .row .danger{color:#d9534f;border-color:#d9534f}
 .mapov{position:fixed;inset:0;z-index:15;background:var(--bg);display:none;flex-direction:column;padding:env(safe-area-inset-top) 0 0}
 .mapov.on{display:flex}
 .maphead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px}
-.maphead h2{font:400 22px var(--f-display);margin:0}
+.maphead h2{font:400 20px var(--f-display);margin:0}
 .mapwrap{position:relative;flex:1;min-height:0;isolation:isolate;direction:ltr}
 #pickMap{position:absolute;inset:0;background:#dfe7e3}
 .pin{position:absolute;left:50%;top:50%;width:40px;height:52px;margin:-52px 0 0 -20px;z-index:500;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
 .pin svg{width:100%;height:100%;display:block}
 .mapbar{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
 .mapbar .link{flex:1;padding:14px}.mapbar .ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.maphint{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:500;background:var(--surface);color:var(--ink);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:var(--shadow);pointer-events:none;direction:rtl;white-space:nowrap}
+.maphint{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:500;background:var(--surface);color:var(--ink);padding:6px 14px;border-radius:999px;font-size:11.5px;font-weight:700;box-shadow:var(--shadow);pointer-events:none;direction:rtl;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -110,7 +122,7 @@ input:focus{outline:3px solid var(--mint);outline-offset:0}
     <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي">
       <svg id="themeIco" viewBox="0 0 24 24"></svg>
     </button>
-    <button class="icon-btn" id="back" aria-label="رجوع" hidden><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    <button class="icon-btn back-btn" id="back" aria-label="رجوع" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   </div>
 
   <!-- الرئيسية -->
@@ -207,7 +219,7 @@ function route(){
   document.getElementById('back').hidden=document.querySelector('.view.on').id==='v-home';
   if(h==='markets')loadMarkets();
 }
-addEventListener('hashchange',route);route();
+addEventListener('hashchange',route);
 document.getElementById('goMarkets').onclick=()=>location.hash='markets';
 document.getElementById('back').onclick=()=>history.length>1?history.back():location.hash='home';
 
@@ -245,6 +257,12 @@ function daysLabel(n){
   if(n===2)return ['يومين','فات'];
   return [String(n),n<=10?'فات أيام':'فات يوم'];
 }
+const WA_MSG='مساء الخير، تيتا كوفي معاك، ايه اخبار المبيعات؟';
+function waLink(phone){
+  let d=String(phone).replace(/\D/g,'');
+  if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='20'+d.slice(1);else if(!d.startsWith('20'))d='20'+d;
+  return 'https://wa.me/'+d+'?text='+encodeURIComponent(WA_MSG);
+}
 function renderMarkets(list){
   const box=document.getElementById('list'),st=document.getElementById('listState');
   marketsData=list;box.textContent='';
@@ -252,13 +270,14 @@ function renderMarkets(list){
   if(!list.length){st.textContent='لسه مفيش ماركتات. اضغط «إضافة ماركت» وابدأ.';return}
   list.forEach(m=>{
     const t=document.createElement('div');t.className='tile';
+    const main=document.createElement('div');main.className='tile-main';main.tabIndex=0;main.setAttribute('role','button');main.setAttribute('aria-expanded','false');
     const info=document.createElement('div');
     const h=document.createElement('h3');h.textContent=m.name;
-    const a=document.createElement('a');a.className='ph';a.textContent=m.phone;a.href='tel:'+m.phone;
+    const a=document.createElement('a');a.className='ph';a.textContent=m.phone;a.href='tel:'+m.phone;a.onclick=e=>e.stopPropagation();
     info.append(h,a);
     if(/^https:\/\/www\.google\.com\/maps/.test(m.maps_url||'')){
       const g=document.createElement('div');
-      const l=document.createElement('a');l.className='map';l.href=m.maps_url;l.target='_blank';l.rel='noopener';
+      const l=document.createElement('a');l.className='map';l.href=m.maps_url;l.target='_blank';l.rel='noopener';l.onclick=e=>e.stopPropagation();
       l.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';l.append('فتح الموقع');g.append(l);info.append(g);
     }
     const n=daysSince(m.created_at),d=document.createElement('div');d.className='days';
@@ -268,26 +287,43 @@ function renderMarkets(list){
       d.append('فات',num,n===1?'يوم':n===2?'يومين':n<=10?'أيام':'يوم');
     }
     const eb=document.createElement('button');eb.className='icon-btn edit';eb.setAttribute('aria-label','تعديل '+m.name);eb.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
-    eb.onclick=()=>openAdd(m);
-    t.append(info,d,eb);box.append(t);
+    eb.onclick=e=>{e.stopPropagation();openAdd(m)};
+    main.append(info,d,eb);
+    const more=document.createElement('div');more.className='tile-more';
+    const call=document.createElement('a');call.className='act call';call.href='tel:'+m.phone;
+    call.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';call.append('اتصال');
+    const wa=document.createElement('a');wa.className='act wa';wa.href=waLink(m.phone);wa.target='_blank';wa.rel='noopener';
+    wa.innerHTML='<svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 8.5c0 3 3 6 6 6l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2L9 8.5z"/></svg>';wa.append('واتساب');
+    more.append(call,wa);
+    const toggle=()=>{const o=!t.classList.contains('open');box.querySelectorAll('.tile.open').forEach(x=>{x.classList.remove('open');x.firstChild.setAttribute('aria-expanded','false')});if(o){t.classList.add('open');main.setAttribute('aria-expanded','true')}};
+    main.onclick=toggle;main.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target===main){e.preventDefault();toggle()}};
+    t.append(main,more);box.append(t);
   });
 }
-var loadSeq=0,editing=null,delArm=false,marketsData=[];
-async function loadMarkets(){
+var loadSeq=0,editing=null,delArm=false,rendered=false,synced=false;
+function readCache(){try{return JSON.parse(saved('markets_cache')||'null')}catch(e){return null}}
+function sortList(l){return l.slice().sort((a,b)=>new Date(a.created_at)-new Date(b.created_at))}
+var marketsData=readCache()||[];
+function commit(l){l=sortList(l);marketsData=l;save('markets_cache',JSON.stringify(l));loadSeq++;rendered=true;renderMarkets(l)}
+async function loadMarkets(silent){
   const url=(window.TITA_CONFIG||{}).API_URL,st=document.getElementById('listState');
-  if(!url){st.hidden=false;st.textContent='التطبيق لسه مش مربوط بالشيت. حط رابط Apps Script في config.js.';return}
+  const cached=readCache();
+  if(cached&&!rendered){rendered=true;renderMarkets(sortList(cached))}
+  if(!url){if(!cached&&!silent){st.hidden=false;st.textContent='التطبيق لسه مش مربوط بالشيت. حط رابط Apps Script في config.js.'}return}
+  if(!cached&&!rendered&&!silent){st.hidden=false;st.textContent='جاري التحميل...'}
   const seq=++loadSeq;
-  if(!document.getElementById('list').children.length){st.hidden=false;st.textContent='جاري التحميل...'}
   try{
     const r=await fetch(url+(url.includes('?')?'&':'?')+'action=listMarkets');
     const j=await r.json();
     if(!j.ok)throw new Error(j.error);
-    if(seq===loadSeq){renderMarkets(j.markets);save('markets_cache',JSON.stringify(j.markets))}
-  }catch(e){
     if(seq!==loadSeq)return;
-    let c=null;try{c=JSON.parse(saved('markets_cache')||'null')}catch(x){}
-    if(c&&c.length){renderMarkets(c);toast('مفيش نت: بتشوف آخر نسخة محفوظة')}
-    else if(!document.getElementById('list').children.length){st.hidden=false;st.textContent='تعذر تحميل الماركتات. تأكد من النت وارجع للصفحة تاني.'}
+    synced=true;
+    const fresh=sortList(j.markets),str=JSON.stringify(fresh);
+    if(!rendered||str!==saved('markets_cache')){marketsData=fresh;save('markets_cache',str);rendered=true;renderMarkets(fresh)}
+  }catch(e){
+    if(seq!==loadSeq||silent)return;
+    if(cached)toast('مفيش نت: بتشوف آخر نسخة محفوظة');
+    else if(!rendered){st.hidden=false;st.textContent='تعذر تحميل الماركتات. تأكد من النت وارجع للصفحة تاني.'}
   }
 }
 
@@ -358,7 +394,11 @@ $('mSave').onclick=async()=>{
     const r=await fetch(url,{method:'POST',body:JSON.stringify({action:editing?'updateMarket':'addMarket',id:editing,name,phone,maps_url:mapsUrl})});
     const j=await r.json();
     if(!j.ok)throw new Error(j.error);
-    const wasEdit=!!editing;closeAdd();toast(wasEdit?'تم حفظ التعديل':'تمت إضافة الماركت');loadMarkets();
+    const wasEdit=!!editing;
+    if(wasEdit)commit(marketsData.map(m=>String(m.id)===String(editing)?Object.assign({},m,{name,phone,maps_url:mapsUrl}):m));
+    else if(j.market)commit(marketsData.concat(j.market));
+    if(!synced)loadMarkets(true);
+    closeAdd();toast(wasEdit?'تم حفظ التعديل':'تمت إضافة الماركت');
   }catch(e){
     err(e.message==='phone_invalid'?'رقم الموبايل غير صحيح.':'تعذر الحفظ. تأكد من النت وحاول تاني.');
   }finally{btn.disabled=false;btn.textContent='حفظ'}
@@ -371,11 +411,15 @@ $('mDel').onclick=async()=>{
   try{
     const r=await fetch((window.TITA_CONFIG||{}).API_URL,{method:'POST',body:JSON.stringify({action:'deleteMarket',id:editing})});
     const j=await r.json();if(!j.ok)throw new Error(j.error);
-    closeAdd();toast('تم حذف الماركت');loadMarkets();
+    commit(marketsData.filter(m=>String(m.id)!==String(editing)));
+    if(!synced)loadMarkets(true);
+    closeAdd();toast('تم حذف الماركت');
   }catch(e){$('mErr').textContent='تعذر الحذف. تأكد من النت وحاول تاني.';delArm=false;b.textContent='حذف'}
   finally{b.disabled=false}
 };
 
+route();
+if(location.hash.replace('#','')!=='markets')loadMarkets(true);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
