@@ -169,11 +169,25 @@ select{width:100%;font:400 15px var(--f-body);padding:10px 14px;border-radius:14
 .dt.out{color:#d9534f;border-color:#d9534f;margin-top:6px}.dt.out svg{color:#d9534f}
 .saved{margin-top:22px}.saved .sec{margin:0 0 8px;font-size:14px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* اللوجو الثابت */
+.top{position:sticky;top:env(safe-area-inset-top);z-index:8;background:var(--bg);box-shadow:0 -60px 0 var(--bg);align-items:flex-start}
+.top .logo{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:62px;margin:0;pointer-events:none}
+/* شاشة البداية */
+.splash{position:fixed;inset:0;z-index:100;background:#033a35;display:grid;place-items:center;animation:splashOut .4s ease 1.6s forwards}
+.splash i{width:200px;aspect-ratio:700/459;background:#d7b366;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;animation:splashIn 1.1s ease both}
+@keyframes splashIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
+/* مؤشر التحميل: حباية بن بتلف */
+.busy::after{content:"";display:inline-block;flex:none;width:11px;height:15px;margin-inline-start:8px;vertical-align:middle;border-radius:50%;
+  background:currentColor;-webkit-mask:linear-gradient(70deg,#000 42%,transparent 42% 58%,#000 58%);mask:linear-gradient(70deg,#000 42%,transparent 42% 58%,#000 58%);animation:bean .9s linear infinite}
+@keyframes bean{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
+<div class="splash" aria-hidden="true"><i></i></div>
 <div class="app">
   <div class="top">
+    <i class="logo" role="img" aria-label="تيتا كوفي"></i>
     <div class="tl">
     <button class="icon-btn" id="menuBtn" aria-label="القائمة" hidden><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي">
@@ -185,7 +199,6 @@ select{width:100%;font:400 15px var(--f-body);padding:10px 14px;border-radius:14
 
   <!-- الرئيسية -->
   <section class="view on" id="v-home">
-    <i class="logo" role="img" aria-label="تيتا كوفي"></i>
     <p class="hello">تسويق تيتا</p>
     <div id="homeOut">
       <button class="big" id="goLogin"><span class="ico"><svg viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="M10 17l5-5-5-5M15 12H4"/></svg></span><span>تسجيل الدخول</span></button>
@@ -546,10 +559,29 @@ var token=saved('tok'),me=null,repsData=[],avTarget=null;
 try{me=token?JSON.parse(saved('me')||'null'):null}catch(e){}
 const ER={bad_login:'بيانات الدخول غلط.',name_required:'اكتب الاسم.',name_digits:'الاسم لازم يحتوي على حروف.',name_taken:'الاسم ده مستخدم، اختار اسم تاني.',phone_invalid:'رقم الموبايل غير صحيح (10 أو 11 رقم).',phone_taken:'الرقم ده مسجل قبل كده.',pass_short:'الباسورد لازم 6 حروف على الأقل.',pass_wrong:'الباسورد الحالي غلط.',too_many:'محاولات كتير. استنى شوية وجرّب تاني.',forbidden:'مش مسموح.',avatar_big:'الصورة كبيرة.',no_api:'التطبيق لسه مش مربوط بالشيت. حط رابط Apps Script في config.js.'};
 const em=e=>ER[e.message]||'تعذر الاتصال. تأكد من النت وحاول تاني.';
+// ---------- مؤشرات التحميل ----------
+let lastBtn=null;
+addEventListener('click',e=>{lastBtn=e.target.closest('button,[role=button]')},true);
+function busy(el){
+  if(!el)return()=>{};
+  el._n=(el._n||0)+1;el.classList.add('busy');
+  return()=>{if(--el._n<=0)el.classList.remove('busy')};
+}
+function busyTarget(action){
+  const q=s=>document.querySelector(s),crop=q('#cropOv.on')&&q('#cOk');
+  const id={login:'lGo',signup:'sGo',addMarket:'mSave',updateMarket:'mSave',deleteMarket:'mDel',deleteUser:'rDel',updateMe:'aSave',updateUser:'rSave'}[action];
+  if(id)return (/^update(Me|User)$/.test(action)&&crop)||q('#'+id);
+  return q('.view.on h1')||q('.view.on .hello')||q('.view.on .page-head');
+}
+if(navigator.geolocation){
+  const g=navigator.geolocation,get=g.getCurrentPosition.bind(g);
+  g.getCurrentPosition=(ok,no,o)=>{const done=busy(lastBtn);get(p=>{done();ok(p)},e=>{done();no&&no(e)},o)};
+}
 async function api(action,data){
   const url=(window.TITA_CONFIG||{}).API_URL;if(!url)throw new Error('no_api');
-  const r=await fetch(url,{method:'POST',body:JSON.stringify(Object.assign({action,token},data||{}))});
-  const j=await r.json();
+  const done=busy(busyTarget(action));let j;
+  try{const r=await fetch(url,{method:'POST',body:JSON.stringify(Object.assign({action,token},data||{}))});j=await r.json()}
+  finally{done()}
   if(!j.ok){if(j.error==='auth'&&token)logout();throw new Error(j.error)}
   return j;
 }
@@ -756,6 +788,7 @@ function acRow(a,cur){
 async function switchTo(a){
   if(me&&a.id===me.id){closeDrawer();return}
   const url=(window.TITA_CONFIG||{}).API_URL;
+  const done=busy(lastBtn);
   try{
     const r=await fetch(url,{method:'POST',body:JSON.stringify({action:'me',token:a.token})}),j=await r.json();
     if(!j.ok){
@@ -766,6 +799,7 @@ async function switchTo(a){
     closeDrawer();toast('أهلاً '+me.name);
     if(location.hash===''||location.hash==='#home')route();else location.hash='home';
   }catch(e){toast('تعذر التبديل. تأكد من النت وحاول تاني.')}
+  finally{done()}
 }
 function renderSaved(){
   const l=accts().filter(a=>!me||a.id!==me.id),bx=$('savedBox'),ls=$('savedList');
