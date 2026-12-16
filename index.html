@@ -6,7 +6,7 @@
 <title>تسويق تيتا</title>
 <meta name="theme-color" content="#033a35">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="تسويق تيتا">
@@ -499,21 +499,39 @@ $('mLoc').onclick=async()=>{
   }else{pickMap.setView(start,ll?17:pickMap.getZoom())}
   setTimeout(()=>pickMap.invalidateSize(),60);
 };
-$('mapClose').onclick=()=>$('mapOv').classList.remove('on');
+$('mapClose').onclick=()=>geoStop()||$('mapOv').classList.remove('on');
 $('mapOk').onclick=()=>{
   const c=pickMap.getCenter();
+  geoStop();
   setLoc('https://www.google.com/maps?q='+c.lat.toFixed(6)+','+c.lng.toFixed(6));
   $('mapOv').classList.remove('on');
 };
+let geoStop=()=>{},geoCircle=null;
 $('mapMe').onclick=()=>{
   if(!navigator.geolocation)return toast('الموبايل ده مش بيدعم تحديد الموقع');
-  const b=$('mapMe');b.disabled=true;b.textContent='جاري التحديد...';
-  navigator.geolocation.getCurrentPosition(p=>{
-    b.disabled=false;b.textContent='موقعي';pickMap.setView([p.coords.latitude,p.coords.longitude],17);
+  geoStop();
+  const b=$('mapMe'),done=busy(b);let best=null,id=null,timer=null;
+  b.disabled=true;b.textContent='بدقّق الموقع...';
+  const stop=()=>{
+    if(id===null)return;
+    navigator.geolocation.clearWatch(id);id=null;clearTimeout(timer);pickMap.off('dragstart',stop);
+    done();b.disabled=false;b.textContent='موقعي';
+    if(best&&best.accuracy>50)toast('الدقة حوالي '+Math.round(best.accuracy)+' متر، ظبّط الدبوس بإيدك');
+  };
+  geoStop=()=>{stop();if(geoCircle){geoCircle.remove();geoCircle=null}};
+  id=navigator.geolocation.watchPosition(p=>{
+    const c=p.coords;if(best&&c.accuracy>=best.accuracy)return;
+    best=c;const at=[c.latitude,c.longitude];
+    if(geoCircle)geoCircle.remove();
+    geoCircle=L.circle(at,{radius:c.accuracy,weight:1}).addTo(pickMap);
+    pickMap.setView(at,c.accuracy>200?15:17);
+    if(c.accuracy<=15)stop();
   },e=>{
-    b.disabled=false;b.textContent='موقعي';
-    toast(e.code===1?'اسمح للتطبيق بالوصول للموقع من الإعدادات':'تعذر تحديد موقعك. شغّل الـ GPS');
-  },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+    if(e.code!==1&&best)return;
+    stop();toast(e.code===1?'اسمح للتطبيق بالوصول للموقع من الإعدادات':'تعذر تحديد موقعك. شغّل الـ GPS');
+  },{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+  pickMap.on('dragstart',stop);
+  timer=setTimeout(()=>{if(!best)toast('تعذر تحديد موقعك. شغّل الـ GPS');stop()},20000);
 };
 $('openAdd').onclick=()=>openAdd();$('mCancel').onclick=closeAdd;
 $('addSheet').addEventListener('click',e=>{if(e.target.id==='addSheet')closeAdd()});
@@ -572,10 +590,6 @@ function busyTarget(action){
   const id={login:'lGo',signup:'sGo',addMarket:'mSave',updateMarket:'mSave',deleteMarket:'mDel',deleteUser:'rDel',updateMe:'aSave',updateUser:'rSave'}[action];
   if(id)return (/^update(Me|User)$/.test(action)&&crop)||q('#'+id);
   return q('.view.on h1')||q('.view.on .hello')||q('.view.on .page-head');
-}
-if(navigator.geolocation){
-  const g=navigator.geolocation,get=g.getCurrentPosition.bind(g);
-  g.getCurrentPosition=(ok,no,o)=>{const done=busy(lastBtn);get(p=>{done();ok(p)},e=>{done();no&&no(e)},o)};
 }
 async function api(action,data){
   const url=(window.TITA_CONFIG||{}).API_URL;if(!url)throw new Error('no_api');
