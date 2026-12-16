@@ -37,7 +37,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
   display:grid;place-items:center;cursor:pointer}
 .icon-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .icon-btn:focus-visible,.big:focus-visible,.link:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
-.logo{display:block;width:min(78%,300px);aspect-ratio:700/459;margin:18px auto 8px;background:var(--brand);
+.logo{display:block;width:120px;aspect-ratio:700/459;margin:0 auto 18px;background:var(--brand);
   -webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat}
 .hello{text-align:center;color:var(--muted);margin:0 0 22px;font-size:14px}
 .big{display:flex;align-items:center;gap:12px;width:100%;text-align:right;border:0;border-radius:16px;padding:10px 14px;
@@ -123,7 +123,8 @@ select{width:100%;font:400 15px var(--f-body);padding:10px 14px;border-radius:14
 .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .av .cam{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);color:#fff;font:700 11px var(--f-body);padding:3px 0;text-align:center}
 .av.md{width:76px;height:76px;cursor:default}
-.hello.me{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink);font-weight:700;font-size:17px}
+.hello.me{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;text-align:right;color:var(--ink);font-weight:700;font-size:22px;margin:0 0 24px}
+.hello.me .av.md{width:96px;height:96px}
 .av.sm{width:46px;height:46px;border-width:2px;cursor:default}
 .tile-main .grow{flex:1;min-width:0}
 .prof{display:flex;align-items:center;gap:18px;margin-bottom:6px}
