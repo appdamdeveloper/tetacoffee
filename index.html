@@ -135,15 +135,50 @@ select{width:100%;font:400 15px var(--f-body);padding:10px 14px;border-radius:14
 #cImg{position:absolute;left:50%;top:50%;max-width:none;transform-origin:center;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .cropov input[type=range]{width:240px;padding:0;border:0;background:transparent;direction:ltr}
 .cropov .row{width:280px}.cropov p{color:#fff;margin:0;font-size:13px}.cropov .ghost{color:#fff;border-color:#fff}
+
+.tl{display:flex;gap:8px}
+.drw{position:fixed;inset:0;z-index:30;visibility:hidden}
+.drw.on{visibility:visible}
+.drw-bg{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .22s}
+.drw.on .drw-bg{opacity:1}
+.drw-p{position:absolute;top:0;bottom:0;right:0;width:min(84%,320px);background:var(--bg);box-shadow:-8px 0 30px rgba(0,0,0,.35);
+  transform:translateX(100%);transition:transform .24s ease;display:flex;flex-direction:column;overflow-y:auto;
+  padding:calc(22px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom))}
+.drw.on .drw-p{transform:none}
+.drw-head{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.drw-head b{font:700 17px var(--f-body)}
+.drw-head .ph{font-size:12.5px;color:var(--muted);direction:ltr}
+.av.md{width:76px;height:76px;cursor:default}
+.sw{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px auto 0;border:1px solid var(--line);background:var(--surface);color:var(--accent);
+  font:700 12.5px var(--f-body);padding:7px 14px;border-radius:999px;cursor:pointer}
+.sw svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.sw.open svg.ch{transform:rotate(180deg)}
+.acs{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.ac{display:flex;align-items:center;gap:10px;width:100%;text-align:right;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:14px;padding:7px 10px;cursor:pointer;font:500 14px var(--f-body)}
+.ac.cur{border-color:var(--accent)}
+.ac .av.sm{width:34px;height:34px}
+.ac .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ac .tick{color:var(--accent);font-weight:700}
+.ac.addac{justify-content:center;border-style:dashed;color:var(--accent);font-weight:700;padding:10px}
+.drw nav{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.dt{display:flex;align-items:center;gap:12px;width:100%;text-align:right;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:14px;padding:11px 12px;font:700 14.5px var(--f-body);cursor:pointer}
+.dt svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;color:var(--accent)}
+.dt.out{color:#d9534f;border-color:#d9534f;margin-top:6px}.dt.out svg{color:#d9534f}
+.saved{margin-top:22px}.saved .sec{margin:0 0 8px;font-size:14px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
   <div class="top">
+    <div class="tl">
+    <button class="icon-btn" id="menuBtn" aria-label="القائمة" hidden><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي">
       <svg id="themeIco" viewBox="0 0 24 24"></svg>
     </button>
+    </div>
     <button class="icon-btn back-btn" id="back" aria-label="رجوع" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   </div>
 
@@ -154,6 +189,7 @@ select{width:100%;font:400 15px var(--f-body);padding:10px 14px;border-radius:14
     <div id="homeOut">
       <button class="big" id="goLogin"><span class="ico"><svg viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="M10 17l5-5-5-5M15 12H4"/></svg></span><span>تسجيل الدخول</span></button>
       <button class="big alt" id="goSignup"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M2 21c0-4 3.6-7 8-7M18 8v6M15 11h6"/></svg></span><span>إنشاء حساب</span></button>
+      <div class="saved" id="savedBox" hidden><div class="sec">حسابات محفوظة</div><div class="acs" id="savedList"></div></div>
     </div>
     <div id="homeIn" hidden>
       <button class="big" id="goMarkets">
@@ -256,6 +292,23 @@ select{width:100%;font:400 15px var(--f-body);padding:10px 14px;border-radius:14
 <input type="file" id="file" accept="image/*" hidden>
 <div class="toast" id="toast"></div>
 
+<div class="drw" id="drw">
+  <div class="drw-bg" id="drwBg"></div>
+  <aside class="drw-p" role="dialog" aria-label="القائمة">
+    <div class="drw-head">
+      <span class="av md" id="dAv"></span><b id="dName"></b><span class="ph" id="dPhone"></span>
+      <button class="sw" id="swBtn" type="button" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg>تبديل الحساب<svg class="ch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+    <div class="acs" id="swList" hidden></div>
+    <nav>
+      <button class="dt" id="dAcc"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>حسابي</button>
+      <button class="dt" id="dMk"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>عملائي</button>
+      <button class="dt" id="dReps" hidden><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.6 3-6 7-6s7 2.4 7 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c3 0 5 1.8 5 4.5"/></svg>المناديب</button>
+      <button class="dt out" id="dOut"><svg viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="M10 17l5-5-5-5M15 12H4"/></svg>تسجيل خروج</button>
+    </nav>
+  </aside>
+</div>
+
 <div class="sheet" id="iosSheet">
   <div class="card">
     <h2 id="iosTitle">التثبيت على الآيفون</h2>
@@ -273,7 +326,7 @@ const ICONS={
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
 };
 function saved(k){try{return localStorage.getItem(k)}catch(e){return null}}
-function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}if(k==='me'||k==='tok')syncAcct()}
 function setTheme(t){
   root.dataset.theme=t;
   document.getElementById('themeIco').innerHTML=t==='dark'?ICONS.sun:ICONS.moon;
@@ -284,6 +337,7 @@ document.getElementById('themeBtn').onclick=()=>{const t=root.dataset.theme==='d
 
 // ---------- التنقل (hash) ----------
 function route(){
+  updateChrome();
   let h=location.hash.replace('#','')||'home',id=null;
   if(h.slice(0,4)==='rep-'){id=h.slice(4);h='rep'}
   const adm=me&&me.role==='admin';
@@ -299,7 +353,7 @@ function route(){
   if(h==='reps')loadReps();
   if(h==='rep')loadRep(id);
 }
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{closeDrawer();route()});
 document.getElementById('goMarkets').onclick=()=>location.hash='markets';
 document.getElementById('back').onclick=()=>history.length>1?history.back():location.hash='home';
 
@@ -500,11 +554,13 @@ async function api(action,data){
 }
 function setSession(j){token=j.token;me=j.user;save('tok',token);save('me',JSON.stringify(me))}
 function logout(){
-  token=null;me=null;repsData=[];
+  if(me)rmAcct(me.id);
+  token=null;me=null;repsData=[];closeDrawer();
   try{['tok','me'].forEach(k=>localStorage.removeItem(k));Object.keys(localStorage).filter(k=>k.slice(0,3)==='mc_').forEach(k=>localStorage.removeItem(k))}catch(e){}
   if(!location.hash||location.hash==='#home')renderHome();else location.hash='home';
 }
 function renderHome(){
+  updateChrome();renderSaved();
   $('homeOut').hidden=!!me;$('homeIn').hidden=!me;$('goReps').hidden=!(me&&me.role==='admin');
   const hl=document.querySelector('.hello');hl.textContent='';hl.classList.toggle('me',!!me);
   if(!me)hl.textContent='تسويق تيتا';
@@ -671,6 +727,74 @@ $('cOk').onclick=async()=>{
     setAv(p,d);$('cropOv').classList.remove('on');toast('تم تغيير الصورة');
   }catch(e){toast(em(e))}finally{b.disabled=false}
 };
+
+
+// ---------- الحسابات المحفوظة + القائمة الجانبية ----------
+function accts(){const l=readCache('accts');return Array.isArray(l)?l:[]}
+function syncAcct(){
+  if(!me||!token)return;
+  const l=accts().filter(a=>a.id!==me.id);
+  l.unshift({id:me.id,name:me.name,phone:me.phone,role:me.role,avatar:me.avatar||'',token});
+  try{localStorage.setItem('accts',JSON.stringify(l))}catch(e){}
+}
+function rmAcct(id){try{localStorage.setItem('accts',JSON.stringify(accts().filter(a=>a.id!==id)))}catch(e){}}
+function updateChrome(){$('menuBtn').hidden=!me}
+function avEl(u,cls){
+  const av=document.createElement('span');av.className='av '+cls;
+  if(u&&u.avatar){const i=new Image();i.alt='';i.src=u.avatar;av.append(i)}else av.innerHTML=PERSON;
+  return av;
+}
+function acRow(a,cur){
+  const b=document.createElement('button');b.type='button';b.className='ac'+(cur?' cur':'');
+  const n=document.createElement('span');n.className='nm';n.textContent=a.name;
+  b.append(avEl(a,'sm'),n);
+  if(cur){const t=document.createElement('span');t.className='tick';t.textContent='✓';b.append(t)}
+  else b.onclick=()=>switchTo(a);
+  return b;
+}
+async function switchTo(a){
+  if(me&&a.id===me.id){closeDrawer();return}
+  const url=(window.TITA_CONFIG||{}).API_URL;
+  try{
+    const r=await fetch(url,{method:'POST',body:JSON.stringify({action:'me',token:a.token})}),j=await r.json();
+    if(!j.ok){
+      if(j.error==='auth'){rmAcct(a.id);toast('الحساب ده محتاج تسجيل دخول تاني');renderSaved();renderDrawer();return}
+      throw new Error(j.error);
+    }
+    token=a.token;me=j.user;repsData=[];save('tok',token);save('me',JSON.stringify(me));
+    closeDrawer();toast('أهلاً '+me.name);
+    if(location.hash===''||location.hash==='#home')route();else location.hash='home';
+  }catch(e){toast('تعذر التبديل. تأكد من النت وحاول تاني.')}
+}
+function renderSaved(){
+  const l=accts().filter(a=>!me||a.id!==me.id),bx=$('savedBox'),ls=$('savedList');
+  bx.hidden=!!me||!l.length;ls.textContent='';
+  l.forEach(a=>ls.append(acRow(a,false)));
+}
+function renderDrawer(){
+  if(!me)return;
+  const av=$('dAv');av.textContent='';
+  if(me.avatar){const i=new Image();i.alt='';i.src=me.avatar;av.append(i)}else av.innerHTML=PERSON;
+  $('dName').textContent=me.name;$('dPhone').textContent=me.phone;
+  $('dReps').hidden=me.role!=='admin';
+  const ls=$('swList');ls.textContent='';
+  accts().forEach(a=>ls.append(acRow(a,a.id===me.id)));
+  const add=document.createElement('button');add.type='button';add.className='ac addac';add.textContent='+ إضافة حساب';
+  add.onclick=()=>{
+    token=null;me=null;repsData=[];
+    try{['tok','me'].forEach(k=>localStorage.removeItem(k))}catch(e){}
+    closeDrawer();location.hash='login';route();
+  };
+  ls.append(add);
+}
+function openDrawer(){renderDrawer();$('swList').hidden=true;$('swBtn').classList.remove('open');$('swBtn').setAttribute('aria-expanded','false');$('drw').classList.add('on')}
+function closeDrawer(){$('drw').classList.remove('on')}
+$('menuBtn').onclick=openDrawer;$('drwBg').onclick=closeDrawer;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+$('swBtn').onclick=()=>{const o=$('swList').hidden;$('swList').hidden=!o;$('swBtn').classList.toggle('open',o);$('swBtn').setAttribute('aria-expanded',o)};
+function go(h){closeDrawer();if(location.hash==='#'+h)route();else location.hash=h}
+$('dAcc').onclick=()=>go('account');$('dMk').onclick=()=>go('markets');$('dReps').onclick=()=>go('reps');
+$('dOut').onclick=logout;
 
 function boot(){
   route();
