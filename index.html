@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تسويق تيتا</title>
+<meta name="theme-color" content="#033a35">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="تسويق تيتا">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#033a35; --green-2:#0a5249; --mint:#7fd1b9;
+  --bg:#eef4f1; --surface:#ffffff; --ink:#0c2421; --muted:#587069; --line:#d3e0db;
+  --brand:#033a35; --on-brand:#f0f7f4; --accent:#0a5249;
+  --shadow:0 1px 0 rgba(3,58,53,.06),0 8px 24px -12px rgba(3,58,53,.35);
+  --f-display:'Lalezar','Tajawal',system-ui,sans-serif; --f-body:'Tajawal',system-ui,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#06201d; --surface:#0b2e29; --ink:#e6f2ee; --muted:#8fb0a7; --line:#14463f;
+  --brand:#7fd1b9; --on-brand:#032622; --accent:#7fd1b9;
+  --shadow:0 1px 0 rgba(255,255,255,.03),0 10px 28px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:0 18px 24px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.icon-btn{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  display:grid;place-items:center;cursor:pointer}
+.icon-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn:focus-visible,.big:focus-visible,.link:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.logo{display:block;width:min(78%,300px);aspect-ratio:700/459;margin:18px auto 8px;background:var(--brand);
+  -webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat}
+.hello{text-align:center;color:var(--muted);margin:0 0 28px}
+.big{display:flex;align-items:center;gap:16px;width:100%;text-align:right;border:0;border-radius:22px;padding:22px 20px;
+  background:var(--brand);color:var(--on-brand);font-family:var(--f-display);font-size:26px;cursor:pointer;box-shadow:var(--shadow);
+  transition:transform .12s ease}
+.big:active{transform:scale(.98)}
+.big .ico{flex:none;width:52px;height:52px;border-radius:16px;background:color-mix(in srgb,var(--on-brand) 16%,transparent);display:grid;place-items:center}
+.big svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.big small{display:block;font-family:var(--f-body);font-size:14px;opacity:.8;margin-top:-4px}
+.spacer{flex:1}
+.install{margin-top:28px;border:1px dashed var(--line);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;
+  background:var(--surface);color:var(--ink)}
+.install p{margin:0;flex:1;font-size:15px}
+.link{border:0;background:var(--accent);color:var(--on-brand);font:700 15px var(--f-body);padding:10px 16px;border-radius:12px;cursor:pointer}
+.view{display:none}.view.on{display:block}
+.page-head{display:flex;align-items:center;gap:12px;padding:6px 0 18px}
+.page-head h1{font:400 28px var(--f-display);margin:0}
+.empty{border:1px dashed var(--line);border-radius:18px;padding:26px 18px;text-align:center;color:var(--muted);background:var(--surface)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.on{display:flex}
+.sheet .card{background:var(--surface);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
+.sheet h2{font:400 24px var(--f-display);margin:0 0 8px}
+.sheet p{margin:0 0 14px;color:var(--muted)}
+
+.add{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:18px;padding:16px;background:var(--brand);color:var(--on-brand);font:400 22px var(--f-display);cursor:pointer;box-shadow:var(--shadow);margin-bottom:16px}
+.add svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+.add:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:15px}
+input{width:100%;font:500 18px var(--f-body);padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus{outline:3px solid var(--mint);outline-offset:0}
+.hint{font-size:13px;color:var(--muted);margin:4px 0 0}
+.err{color:#d9534f;font-size:14px;min-height:20px;margin:10px 0 0}
+.row{display:flex;gap:10px;margin-top:14px}
+.row .link{flex:1;padding:14px}.row .ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--brand);color:var(--on-brand);padding:12px 20px;border-radius:14px;font-weight:700;z-index:20;display:none}
+.toast.on{display:block}
+
+.tile{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.tile h3{font:400 21px var(--f-display);margin:0;overflow-wrap:anywhere}
+.tile .ph{display:inline-block;color:var(--muted);text-decoration:none;direction:ltr;font-size:15px}
+.days{flex:none;text-align:center;min-width:76px;padding:8px 12px;border-radius:14px;font-weight:700;font-size:14px;line-height:1.3;background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--ink)}
+.days b{display:block;font:400 24px var(--f-display);color:var(--accent)}
+
+.loc{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:transparent;color:var(--accent);font:700 16px var(--f-body);cursor:pointer}
+.loc svg,.map svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.loc.done{background:color-mix(in srgb,var(--brand) 16%,transparent)}
+.map{display:inline-flex;align-items:center;gap:4px;margin-top:6px;margin-inline-end:12px;color:var(--accent);font-weight:700;font-size:14px;text-decoration:none}
+.map svg{width:16px;height:16px}
+.tile>div:first-child{flex:1;min-width:0}
+.tile .edit{width:40px;height:40px;border-radius:12px;flex:none}
+.tile .edit svg{width:19px;height:19px}
+.row .danger{color:#d9534f;border-color:#d9534f}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي">
+      <svg id="themeIco" viewBox="0 0 24 24"></svg>
+    </button>
+    <span></span>
+  </div>
+
+  <!-- الرئيسية -->
+  <section class="view on" id="v-home">
+    <i class="logo" role="img" aria-label="تيتا كوفي"></i>
+    <p class="hello">تسويق تيتا</p>
+    <button class="big" id="goMarkets">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/><path d="M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3"/></svg></span>
+      <span>تسويق في الماركت<small>سجّل الماركتات وتابع آخر زيارة</small></span>
+    </button>
+    <div class="spacer"></div>
+    <div class="install" id="installBox" hidden>
+      <p>ثبّت التطبيق على موبايلك وافتحه من الشاشة الرئيسية.</p>
+      <button class="link" id="installBtn">تثبيت</button>
+    </div>
+  </section>
+
+  <!-- صفحة الماركتات (المرحلة 2) -->
+  <section class="view" id="v-markets">
+    <div class="page-head">
+      <button class="icon-btn" id="back" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      <h1>تسويق في الماركت</h1>
+    </div>
+    <button class="add" id="openAdd"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>إضافة ماركت</button>
+    <div id="list"></div>
+    <div class="empty" id="listState" hidden></div>
+  </section>
+</div>
+
+<div class="sheet" id="addSheet">
+  <div class="card">
+    <h2 id="mTitle">إضافة ماركت</h2>
+    <label for="mName">اسم الماركت</label>
+    <input id="mName" type="text" autocomplete="off" maxlength="80">
+    <label for="mPhone">رقم الموبايل</label>
+    <input id="mPhone" type="tel" inputmode="numeric" maxlength="11" autocomplete="off" dir="ltr" style="text-align:right">
+    <button type="button" class="loc" id="mLoc"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="mLocTxt">تحديد اللوكيشن على جوجل مابس</span></button>
+    <p class="hint">أرقام فقط، بحد أقصى 11 رقم. تاريخ التسجيل بيتسجل تلقائي.</p>
+    <p class="err" id="mErr" role="alert"></p>
+    <div class="row">
+      <button class="link" id="mSave">حفظ</button>
+      <button class="link ghost" id="mCancel">إلغاء</button>
+      <button class="link ghost danger" id="mDel" hidden>حذف</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<div class="sheet" id="iosSheet">
+  <div class="card">
+    <h2>التثبيت على الآيفون</h2>
+    <p>افتح الصفحة في Safari، اضغط زرار المشاركة، ثم اختار «إضافة إلى الشاشة الرئيسية».</p>
+    <button class="link" id="iosClose">تمام</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+// ---------- الثيم ----------
+const root=document.documentElement;
+const ICONS={
+  moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
+};
+function saved(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function setTheme(t){
+  root.dataset.theme=t;
+  document.getElementById('themeIco').innerHTML=t==='dark'?ICONS.sun:ICONS.moon;
+  document.querySelector('meta[name=theme-color]').content=t==='dark'?'#06201d':'#033a35';
+}
+setTheme(saved('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+document.getElementById('themeBtn').onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';save('theme',t);setTheme(t)};
+
+// ---------- التنقل (hash) ----------
+function route(){
+  const h=location.hash.replace('#','')||'home';
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
+  if(!document.querySelector('.view.on'))document.getElementById('v-home').classList.add('on');
+  if(h==='markets')loadMarkets();
+}
+addEventListener('hashchange',route);route();
+document.getElementById('goMarkets').onclick=()=>location.hash='markets';
+document.getElementById('back').onclick=()=>history.length>1?history.back():location.hash='home';
+
+// ---------- التثبيت ----------
+let deferred=null;
+const box=document.getElementById('installBox');
+const standalone=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+if(!standalone){
+  if(isIOS)box.hidden=false;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.hidden=false});
+}
+document.getElementById('installBtn').onclick=async()=>{
+  if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;box.hidden=true}
+  else if(isIOS)document.getElementById('iosSheet').classList.add('on');
+};
+document.getElementById('iosClose').onclick=()=>document.getElementById('iosSheet').classList.remove('on');
+addEventListener('appinstalled',()=>box.hidden=true);
+
+// ---------- قائمة الماركتات ----------
+function cairoDay(d){return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}
+function daysSince(iso){
+  const a=cairoDay(new Date(iso)).split('-').map(Number),b=cairoDay(new Date()).split('-').map(Number);
+  return Math.max(0,Math.round((Date.UTC(b[0],b[1]-1,b[2])-Date.UTC(a[0],a[1]-1,a[2]))/86400000));
+}
+function daysLabel(n){
+  if(n===0)return ['اليوم','اتضاف'];
+  if(n===1)return ['يوم','فات'];
+  if(n===2)return ['يومين','فات'];
+  return [String(n),n<=10?'فات أيام':'فات يوم'];
+}
+function renderMarkets(list){
+  const box=document.getElementById('list'),st=document.getElementById('listState');
+  marketsData=list;box.textContent='';
+  st.hidden=list.length>0;
+  if(!list.length){st.textContent='لسه مفيش ماركتات. اضغط «إضافة ماركت» وابدأ.';return}
+  list.forEach(m=>{
+    const t=document.createElement('div');t.className='tile';
+    const info=document.createElement('div');
+    const h=document.createElement('h3');h.textContent=m.name;
+    const a=document.createElement('a');a.className='ph';a.textContent=m.phone;a.href='tel:'+m.phone;
+    info.append(h,a);
+    if(/^https:\/\/www\.google\.com\/maps/.test(m.maps_url||'')){
+      const g=document.createElement('div');
+      const l=document.createElement('a');l.className='map';l.href=m.maps_url;l.target='_blank';l.rel='noopener';
+      l.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';l.append('فتح الموقع');g.append(l);info.append(g);
+    }
+    const n=daysSince(m.created_at),d=document.createElement('div');d.className='days';
+    if(n===0){d.textContent='اتضاف اليوم'}
+    else{
+      const num=document.createElement('b');num.textContent=n===1?'1':n===2?'2':String(n);
+      d.append('فات',num,n===1?'يوم':n===2?'يومين':n<=10?'أيام':'يوم');
+    }
+    const eb=document.createElement('button');eb.className='icon-btn edit';eb.setAttribute('aria-label','تعديل '+m.name);eb.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
+    eb.onclick=()=>openAdd(m);
+    t.append(info,d,eb);box.append(t);
+  });
+}
+var loadSeq=0,editing=null,delArm=false,marketsData=[];
+async function loadMarkets(){
+  const url=(window.TITA_CONFIG||{}).API_URL,st=document.getElementById('listState');
+  if(!url){st.hidden=false;st.textContent='التطبيق لسه مش مربوط بالشيت. حط رابط Apps Script في config.js.';return}
+  const seq=++loadSeq;
+  if(!document.getElementById('list').children.length){st.hidden=false;st.textContent='جاري التحميل...'}
+  try{
+    const r=await fetch(url+(url.includes('?')?'&':'?')+'action=listMarkets');
+    const j=await r.json();
+    if(!j.ok)throw new Error(j.error);
+    if(seq===loadSeq){renderMarkets(j.markets);save('markets_cache',JSON.stringify(j.markets))}
+  }catch(e){
+    if(seq!==loadSeq)return;
+    let c=null;try{c=JSON.parse(saved('markets_cache')||'null')}catch(x){}
+    if(c&&c.length){renderMarkets(c);toast('مفيش نت: بتشوف آخر نسخة محفوظة')}
+    else if(!document.getElementById('list').children.length){st.hidden=false;st.textContent='تعذر تحميل الماركتات. تأكد من النت وارجع للصفحة تاني.'}
+  }
+}
+
+// ---------- إضافة ماركت ----------
+const $=id=>document.getElementById(id);
+const AR='٠١٢٣٤٥٦٧٨٩';
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
+var mapsUrl='';
+function setLoc(u){mapsUrl=u;$('mLoc').classList.toggle('done',!!u);$('mLocTxt').textContent=u?'تم تحديد الموقع (اضغط لإعادة التحديد)':'تحديد اللوكيشن على جوجل مابس'}
+function openAdd(m){editing=m?m.id:null;$('mTitle').textContent=m?'تعديل ماركت':'إضافة ماركت';$('mDel').hidden=!m;$('mDel').textContent='حذف';delArm=false;setLoc(m?(m.maps_url||''):'');$('mName').value=m?m.name:'';$('mPhone').value=m?m.phone:'';$('mErr').textContent='';$('addSheet').classList.add('on');setTimeout(()=>$('mName').focus(),50)}
+function closeAdd(){$('addSheet').classList.remove('on')}
+$('mLoc').onclick=()=>{
+  const err=m=>$('mErr').textContent=m;err('');
+  if(!navigator.geolocation)return err('الموبايل ده مش بيدعم تحديد الموقع.');
+  const b=$('mLoc'),t=$('mLocTxt');b.disabled=true;t.textContent='جاري تحديد الموقع...';
+  navigator.geolocation.getCurrentPosition(p=>{
+    b.disabled=false;
+    setLoc('https://www.google.com/maps?q='+p.coords.latitude.toFixed(6)+','+p.coords.longitude.toFixed(6));
+  },e=>{
+    b.disabled=false;setLoc('');
+    err(e.code===1?'اسمح للتطبيق بالوصول للموقع من إعدادات المتصفح وحاول تاني.':'تعذر تحديد الموقع. شغّل الـ GPS وحاول تاني.');
+  },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+};
+$('openAdd').onclick=()=>openAdd();$('mCancel').onclick=closeAdd;
+$('addSheet').addEventListener('click',e=>{if(e.target.id==='addSheet')closeAdd()});
+$('mPhone').addEventListener('input',e=>{
+  e.target.value=e.target.value.replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/\D/g,'').slice(0,11);
+});
+$('mSave').onclick=async()=>{
+  const name=$('mName').value.trim(),phone=$('mPhone').value;
+  const err=m=>$('mErr').textContent=m;
+  if(!name)return err('اكتب اسم الماركت.');
+  if(!phone)return err('اكتب رقم الموبايل.');
+  const url=(window.TITA_CONFIG||{}).API_URL;
+  if(!url)return err('التطبيق لسه مش مربوط بالشيت. حط رابط Apps Script في config.js.');
+  const btn=$('mSave');btn.disabled=true;btn.textContent='جاري الحفظ...';err('');
+  try{
+    const r=await fetch(url,{method:'POST',body:JSON.stringify({action:editing?'updateMarket':'addMarket',id:editing,name,phone,maps_url:mapsUrl})});
+    const j=await r.json();
+    if(!j.ok)throw new Error(j.error);
+    const wasEdit=!!editing;closeAdd();toast(wasEdit?'تم حفظ التعديل':'تمت إضافة الماركت');loadMarkets();
+  }catch(e){
+    err(e.message==='phone_invalid'?'رقم الموبايل غير صحيح.':'تعذر الحفظ. تأكد من النت وحاول تاني.');
+  }finally{btn.disabled=false;btn.textContent='حفظ'}
+};
+
+$('mDel').onclick=async()=>{
+  const b=$('mDel');
+  if(!delArm){delArm=true;b.textContent='تأكيد الحذف؟';return}
+  b.disabled=true;$('mErr').textContent='';
+  try{
+    const r=await fetch((window.TITA_CONFIG||{}).API_URL,{method:'POST',body:JSON.stringify({action:'deleteMarket',id:editing})});
+    const j=await r.json();if(!j.ok)throw new Error(j.error);
+    closeAdd();toast('تم حذف الماركت');loadMarkets();
+  }catch(e){$('mErr').textContent='تعذر الحذف. تأكد من النت وحاول تاني.';delArm=false;b.textContent='حذف'}
+  finally{b.disabled=false}
+};
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
