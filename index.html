@@ -22,10 +22,11 @@
   --f-display:'Lalezar','Tajawal',system-ui,sans-serif; --f-body:'Tajawal',system-ui,sans-serif;
 }
 :root[data-theme="dark"]{
-  --bg:#06201d; --surface:#0b2e29; --ink:#e6f2ee; --muted:#8fb0a7; --line:#14463f;
-  --brand:#7fd1b9; --on-brand:#032622; --accent:#7fd1b9;
+  --bg:#06201d; --surface:#0a3a34; --ink:#f0f7f4; --muted:#a3bdb4; --line:#1a5249;
+  --brand:#d4af37; --on-brand:#033a35; --accent:#e2bf55; --mint:#d4af37;
   --shadow:0 1px 0 rgba(255,255,255,.03),0 10px 28px -14px rgba(0,0,0,.7);
 }
+[hidden]{display:none!important}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
@@ -89,6 +90,17 @@ input:focus{outline:3px solid var(--mint);outline-offset:0}
 .tile .edit{width:40px;height:40px;border-radius:12px;flex:none}
 .tile .edit svg{width:19px;height:19px}
 .row .danger{color:#d9534f;border-color:#d9534f}
+.mapov{position:fixed;inset:0;z-index:15;background:var(--bg);display:none;flex-direction:column;padding:env(safe-area-inset-top) 0 0}
+.mapov.on{display:flex}
+.maphead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px}
+.maphead h2{font:400 22px var(--f-display);margin:0}
+.mapwrap{position:relative;flex:1;min-height:0;isolation:isolate;direction:ltr}
+#pickMap{position:absolute;inset:0;background:#dfe7e3}
+.pin{position:absolute;left:50%;top:50%;width:40px;height:52px;margin:-52px 0 0 -20px;z-index:500;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+.pin svg{width:100%;height:100%;display:block}
+.mapbar{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+.mapbar .link{flex:1;padding:14px}.mapbar .ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.maphint{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:500;background:var(--surface);color:var(--ink);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:var(--shadow);pointer-events:none;direction:rtl;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -98,7 +110,7 @@ input:focus{outline:3px solid var(--mint);outline-offset:0}
     <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي">
       <svg id="themeIco" viewBox="0 0 24 24"></svg>
     </button>
-    <span></span>
+    <button class="icon-btn" id="back" aria-label="رجوع" hidden><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
   </div>
 
   <!-- الرئيسية -->
@@ -119,7 +131,6 @@ input:focus{outline:3px solid var(--mint);outline-offset:0}
   <!-- صفحة الماركتات (المرحلة 2) -->
   <section class="view" id="v-markets">
     <div class="page-head">
-      <button class="icon-btn" id="back" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
       <h1>تسويق في الماركت</h1>
     </div>
     <button class="add" id="openAdd"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>إضافة ماركت</button>
@@ -135,7 +146,7 @@ input:focus{outline:3px solid var(--mint);outline-offset:0}
     <input id="mName" type="text" autocomplete="off" maxlength="80">
     <label for="mPhone">رقم الموبايل</label>
     <input id="mPhone" type="tel" inputmode="numeric" maxlength="11" autocomplete="off" dir="ltr" style="text-align:right">
-    <button type="button" class="loc" id="mLoc"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="mLocTxt">تحديد اللوكيشن على جوجل مابس</span></button>
+    <button type="button" class="loc" id="mLoc"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="mLocTxt">تحديد اللوكيشن من الخريطة</span></button>
     <p class="hint">أرقام فقط، بحد أقصى 11 رقم. تاريخ التسجيل بيتسجل تلقائي.</p>
     <p class="err" id="mErr" role="alert"></p>
     <div class="row">
@@ -145,12 +156,27 @@ input:focus{outline:3px solid var(--mint);outline-offset:0}
     </div>
   </div>
 </div>
+<div class="mapov" id="mapOv" role="dialog" aria-label="تحديد الموقع على الخريطة">
+  <div class="maphead">
+    <h2>حدد موقع الماركت</h2>
+    <button class="icon-btn" id="mapClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="mapwrap">
+    <div id="pickMap"></div>
+    <div class="maphint">حرّك الخريطة لحد ما الدبوس يبقى على الماركت</div>
+    <div class="pin"><svg viewBox="0 0 40 52"><path d="M20 51C20 51 38 31 38 19A18 18 0 0 0 2 19C2 31 20 51 20 51z" fill="#d93a2f" stroke="#fff" stroke-width="2.5"/><circle cx="20" cy="19" r="6.5" fill="#fff"/></svg></div>
+  </div>
+  <div class="mapbar">
+    <button class="link ghost" id="mapMe">موقعي</button>
+    <button class="link" id="mapOk">تأكيد الموقع</button>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <div class="sheet" id="iosSheet">
   <div class="card">
-    <h2>التثبيت على الآيفون</h2>
-    <p>افتح الصفحة في Safari، اضغط زرار المشاركة، ثم اختار «إضافة إلى الشاشة الرئيسية».</p>
+    <h2 id="iosTitle">التثبيت على الآيفون</h2>
+    <p id="iosText">افتح الصفحة في Safari، اضغط زرار المشاركة، ثم اختار «إضافة إلى الشاشة الرئيسية».</p>
     <button class="link" id="iosClose">تمام</button>
   </div>
 </div>
@@ -170,7 +196,7 @@ function setTheme(t){
   document.getElementById('themeIco').innerHTML=t==='dark'?ICONS.sun:ICONS.moon;
   document.querySelector('meta[name=theme-color]').content=t==='dark'?'#06201d':'#033a35';
 }
-setTheme(saved('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+setTheme(saved('theme')||'light');
 document.getElementById('themeBtn').onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';save('theme',t);setTheme(t)};
 
 // ---------- التنقل (hash) ----------
@@ -178,6 +204,7 @@ function route(){
   const h=location.hash.replace('#','')||'home';
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
   if(!document.querySelector('.view.on'))document.getElementById('v-home').classList.add('on');
+  document.getElementById('back').hidden=document.querySelector('.view.on').id==='v-home';
   if(h==='markets')loadMarkets();
 }
 addEventListener('hashchange',route);route();
@@ -189,13 +216,19 @@ let deferred=null;
 const box=document.getElementById('installBox');
 const standalone=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
-if(!standalone){
-  if(isIOS)box.hidden=false;
-  addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.hidden=false});
-}
+const inApp=/FBAN|FBAV|Instagram|Line\/|WhatsApp|; wv\)|Snapchat|TikTok/i.test(navigator.userAgent);
+box.hidden=!!standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone)box.hidden=false});
+function showHow(title,text){document.getElementById('iosTitle').textContent=title;document.getElementById('iosText').textContent=text;document.getElementById('iosSheet').classList.add('on')}
 document.getElementById('installBtn').onclick=async()=>{
-  if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;box.hidden=true}
-  else if(isIOS)document.getElementById('iosSheet').classList.add('on');
+  if(deferred){
+    try{deferred.prompt();const c=await deferred.userChoice;if(c&&c.outcome==='accepted')box.hidden=true}catch(e){}
+    deferred=null;return;
+  }
+  if(isIOS)return showHow('التثبيت على الآيفون','افتح الصفحة في Safari، اضغط زرار المشاركة، ثم اختار «إضافة إلى الشاشة الرئيسية».');
+  if(inApp)return showHow('افتح الرابط في المتصفح','التثبيت مش بيشتغل من جوه تطبيقات زي واتساب وفيسبوك. افتح الرابط في Chrome وبعدين اضغط تثبيت.');
+  if(!window.isSecureContext)return showHow('محتاج رابط HTTPS','التثبيت بيشتغل بس لو الموقع مفتوح بـ https.');
+  showHow('التثبيت على الموبايل','من Chrome اضغط القائمة (النقط التلاتة) ثم اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». لو مش ظاهرة، حدّث الصفحة وجرّب تاني.');
 };
 document.getElementById('iosClose').onclick=()=>document.getElementById('iosSheet').classList.remove('on');
 addEventListener('appinstalled',()=>box.hidden=true);
@@ -263,19 +296,49 @@ const $=id=>document.getElementById(id);
 const AR='٠١٢٣٤٥٦٧٨٩';
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
 var mapsUrl='';
-function setLoc(u){mapsUrl=u;$('mLoc').classList.toggle('done',!!u);$('mLocTxt').textContent=u?'تم تحديد الموقع (اضغط لإعادة التحديد)':'تحديد اللوكيشن على جوجل مابس'}
+function setLoc(u){mapsUrl=u;$('mLoc').classList.toggle('done',!!u);$('mLocTxt').textContent=u?'تم تحديد الموقع (اضغط للتعديل)':'تحديد اللوكيشن من الخريطة'}
 function openAdd(m){editing=m?m.id:null;$('mTitle').textContent=m?'تعديل ماركت':'إضافة ماركت';$('mDel').hidden=!m;$('mDel').textContent='حذف';delArm=false;setLoc(m?(m.maps_url||''):'');$('mName').value=m?m.name:'';$('mPhone').value=m?m.phone:'';$('mErr').textContent='';$('addSheet').classList.add('on');setTimeout(()=>$('mName').focus(),50)}
 function closeAdd(){$('addSheet').classList.remove('on')}
-$('mLoc').onclick=()=>{
-  const err=m=>$('mErr').textContent=m;err('');
-  if(!navigator.geolocation)return err('الموبايل ده مش بيدعم تحديد الموقع.');
-  const b=$('mLoc'),t=$('mLocTxt');b.disabled=true;t.textContent='جاري تحديد الموقع...';
+var pickMap=null,leafletP=null;
+function loadLeaflet(){
+  if(window.L)return Promise.resolve();
+  if(leafletP)return leafletP;
+  leafletP=new Promise((ok,no)=>{
+    const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css';document.head.append(l);
+    const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js';
+    sc.onload=ok;sc.onerror=()=>{leafletP=null;no(new Error('leaflet'))};document.head.append(sc);
+  });
+  return leafletP;
+}
+function parseLL(u){const m=/[?&]q=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(u||'');return m?[+m[1],+m[2]]:null}
+$('mLoc').onclick=async()=>{
+  $('mErr').textContent='';
+  const b=$('mLoc'),t=$('mLocTxt'),old=t.textContent;b.disabled=true;t.textContent='جاري تحميل الخريطة...';
+  try{await loadLeaflet()}
+  catch(e){b.disabled=false;t.textContent=old;$('mErr').textContent='تعذر تحميل الخريطة. تأكد من النت وحاول تاني.';return}
+  b.disabled=false;t.textContent=old;
+  $('mapOv').classList.add('on');
+  const ll=parseLL(mapsUrl),start=ll||[31.2001,29.9187];
+  if(!pickMap){
+    pickMap=L.map('pickMap').setView(start,ll?17:13);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(pickMap);
+  }else{pickMap.setView(start,ll?17:pickMap.getZoom())}
+  setTimeout(()=>pickMap.invalidateSize(),60);
+};
+$('mapClose').onclick=()=>$('mapOv').classList.remove('on');
+$('mapOk').onclick=()=>{
+  const c=pickMap.getCenter();
+  setLoc('https://www.google.com/maps?q='+c.lat.toFixed(6)+','+c.lng.toFixed(6));
+  $('mapOv').classList.remove('on');
+};
+$('mapMe').onclick=()=>{
+  if(!navigator.geolocation)return toast('الموبايل ده مش بيدعم تحديد الموقع');
+  const b=$('mapMe');b.disabled=true;b.textContent='جاري التحديد...';
   navigator.geolocation.getCurrentPosition(p=>{
-    b.disabled=false;
-    setLoc('https://www.google.com/maps?q='+p.coords.latitude.toFixed(6)+','+p.coords.longitude.toFixed(6));
+    b.disabled=false;b.textContent='موقعي';pickMap.setView([p.coords.latitude,p.coords.longitude],17);
   },e=>{
-    b.disabled=false;setLoc('');
-    err(e.code===1?'اسمح للتطبيق بالوصول للموقع من إعدادات المتصفح وحاول تاني.':'تعذر تحديد الموقع. شغّل الـ GPS وحاول تاني.');
+    b.disabled=false;b.textContent='موقعي';
+    toast(e.code===1?'اسمح للتطبيق بالوصول للموقع من الإعدادات':'تعذر تحديد موقعك. شغّل الـ GPS');
   },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
 };
 $('openAdd').onclick=()=>openAdd();$('mCancel').onclick=closeAdd;
