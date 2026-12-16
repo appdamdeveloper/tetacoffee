@@ -113,6 +113,26 @@ input:focus{outline:3px solid var(--mint);outline-offset:0}
 .mapbar{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
 .mapbar .link{flex:1;padding:14px}.mapbar .ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .maphint{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:500;background:var(--surface);color:var(--ink);padding:6px 14px;border-radius:999px;font-size:11.5px;font-weight:700;box-shadow:var(--shadow);pointer-events:none;direction:rtl;white-space:nowrap}
+.big+.big{margin-top:12px}.big.alt{background:transparent;color:var(--ink);border:2px solid var(--brand);box-shadow:none}
+select{width:100%;font:500 16px var(--f-body);padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.act img,.fwa img{width:22px;height:22px;flex:none}
+.fwa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:14px;background:#128c7e;color:#fff}
+.wide{width:100%;padding:14px}
+.av{position:relative;width:112px;height:112px;border-radius:50%;border:3px solid var(--accent);background:var(--surface);padding:0;overflow:hidden;cursor:pointer;display:grid;place-items:center;color:var(--muted);flex:none}
+.av svg{width:56%;height:56%;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.av .cam{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);color:#fff;font:700 11px var(--f-body);padding:3px 0;text-align:center}
+.av.sm{width:46px;height:46px;border-width:2px;cursor:default}
+.tile-main .grow{flex:1;min-width:0}
+.prof{display:flex;align-items:center;gap:18px;margin-bottom:6px}
+.cnt{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:12px;text-align:center;box-shadow:var(--shadow)}
+.cnt b{display:block;font:400 34px var(--f-display);color:var(--accent);line-height:1.2}.cnt span{font-size:12.5px;color:var(--muted)}
+.sec{font:400 20px var(--f-display);margin:26px 0 12px}
+.cropov{position:fixed;inset:0;z-index:16;background:rgba(0,0,0,.88);display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px}.cropov.on{display:flex}
+#cBox{position:relative;width:280px;height:280px;border-radius:50%;overflow:hidden;background:#222;touch-action:none;direction:ltr;box-shadow:0 0 0 3px #fff}
+#cImg{position:absolute;left:50%;top:50%;max-width:none;transform-origin:center;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.cropov input[type=range]{width:240px;padding:0;border:0;background:transparent;direction:ltr}
+.cropov .row{width:280px}.cropov p{color:#fff;margin:0;font-size:13px}.cropov .ghost{color:#fff;border-color:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -129,10 +149,18 @@ input:focus{outline:3px solid var(--mint);outline-offset:0}
   <section class="view on" id="v-home">
     <i class="logo" role="img" aria-label="تيتا كوفي"></i>
     <p class="hello">تسويق تيتا</p>
-    <button class="big" id="goMarkets">
+    <div id="homeOut">
+      <button class="big" id="goLogin"><span class="ico"><svg viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="M10 17l5-5-5-5M15 12H4"/></svg></span><span>تسجيل الدخول</span></button>
+      <button class="big alt" id="goSignup"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M2 21c0-4 3.6-7 8-7M18 8v6M15 11h6"/></svg></span><span>إنشاء حساب</span></button>
+    </div>
+    <div id="homeIn" hidden>
+      <button class="big" id="goMarkets">
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/><path d="M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3"/></svg></span>
       <span>تسويق في الماركت<small>سجّل الماركتات وتابع آخر زيارة</small></span>
     </button>
+      <button class="big" id="goAccount"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><span>حسابي<small>بياناتك وصورتك وعدد الماركتات</small></span></button>
+      <button class="big" id="goReps" hidden><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.6 3-6 7-6s7 2.4 7 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c3 0 5 1.8 5 4.5"/></svg></span><span>المناديب<small>كل المناديب وتعديل بياناتهم</small></span></button>
+    </div>
     <div class="spacer"></div>
     <div class="install" id="installBox" hidden>
       <p>ثبّت التطبيق على موبايلك وافتحه من الشاشة الرئيسية.</p>
@@ -148,6 +176,41 @@ input:focus{outline:3px solid var(--mint);outline-offset:0}
     <button class="add" id="openAdd"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>إضافة ماركت</button>
     <div id="list"></div>
     <div class="empty" id="listState" hidden></div>
+  </section>
+
+  <section class="view" id="v-login">
+    <div class="page-head"><h1>تسجيل الدخول</h1></div>
+    <label for="lId">الاسم أو رقم الموبايل</label><input id="lId" autocomplete="username">
+    <label for="lPass">الباسورد</label><input id="lPass" type="password" autocomplete="current-password">
+    <p class="err" id="lErr" role="alert"></p>
+    <button class="link wide" id="lGo">دخول</button>
+    <button class="link fwa" id="lForgot" hidden><img src="icons/whatsapp.png" alt="">نسيت الباسورد؟ كلّمنا على واتساب</button>
+  </section>
+
+  <section class="view" id="v-signup">
+    <div class="page-head"><h1>إنشاء حساب</h1></div>
+    <label for="sName">الاسم</label><input id="sName" maxlength="40" autocomplete="name">
+    <label for="sPhone">رقم الموبايل</label><input id="sPhone" data-ph inputmode="numeric" maxlength="11" dir="ltr" style="text-align:right" autocomplete="tel">
+    <label for="sPass">الباسورد</label><input id="sPass" type="password" autocomplete="new-password">
+    <p class="hint">6 حروف أو أرقام على الأقل. هتدخل بالاسم أو رقم الموبايل.</p>
+    <p class="err" id="sErr" role="alert"></p>
+    <button class="link wide" id="sGo">إنشاء الحساب</button>
+  </section>
+
+  <section class="view" id="v-account"></section>
+
+  <section class="view" id="v-reps">
+    <div class="page-head"><h1>المناديب</h1></div>
+    <div id="repsList"></div>
+    <div class="empty" id="repsState" hidden></div>
+  </section>
+
+  <section class="view" id="v-rep">
+    <div id="repForm"></div>
+    <div class="sec">ماركتات المندوب</div>
+    <button class="add" id="repAdd"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>إضافة ماركت</button>
+    <div id="repList"></div>
+    <div class="empty" id="repState" hidden></div>
   </section>
 </div>
 
@@ -183,6 +246,12 @@ input:focus{outline:3px solid var(--mint);outline-offset:0}
     <button class="link" id="mapOk">تأكيد الموقع</button>
   </div>
 </div>
+<div class="cropov" id="cropOv"><p>حرّك الصورة وكبّرها أو صغّرها</p>
+  <div id="cBox"><img id="cImg" alt=""></div>
+  <input type="range" id="cZoom" min="1" max="4" step="0.01" value="1" aria-label="تكبير">
+  <div class="row"><button class="link" id="cOk">تأكيد</button><button class="link ghost" id="cNo">إلغاء</button></div>
+</div>
+<input type="file" id="file" accept="image/*" hidden>
 <div class="toast" id="toast"></div>
 
 <div class="sheet" id="iosSheet">
@@ -213,11 +282,20 @@ document.getElementById('themeBtn').onclick=()=>{const t=root.dataset.theme==='d
 
 // ---------- التنقل (hash) ----------
 function route(){
-  const h=location.hash.replace('#','')||'home';
+  let h=location.hash.replace('#','')||'home',id=null;
+  if(h.slice(0,4)==='rep-'){id=h.slice(4);h='rep'}
+  const adm=me&&me.role==='admin';
+  if((['markets','account'].includes(h)&&!me)||(['reps','rep'].includes(h)&&!adm)||(['login','signup'].includes(h)&&me)){location.hash='home';return}
+  ctxUid=id;
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
   if(!document.querySelector('.view.on'))document.getElementById('v-home').classList.add('on');
   document.getElementById('back').hidden=document.querySelector('.view.on').id==='v-home';
+  if(h==='home')renderHome();
+  if(h==='login'){$('lErr').textContent='';$('lForgot').hidden=true}
   if(h==='markets')loadMarkets();
+  if(h==='account'){fillP('a',me);api('me').then(j=>{me=j.user;save('me',JSON.stringify(me));if(location.hash==='#account')fillP('a',me)}).catch(()=>{})}
+  if(h==='reps')loadReps();
+  if(h==='rep')loadRep(id);
 }
 addEventListener('hashchange',route);
 document.getElementById('goMarkets').onclick=()=>location.hash='markets';
@@ -264,7 +342,7 @@ function waLink(phone){
   return 'https://wa.me/'+d+'?text='+encodeURIComponent(WA_MSG);
 }
 function renderMarkets(list){
-  const box=document.getElementById('list'),st=document.getElementById('listState');
+  const box=boxEl(),st=stEl();
   marketsData=list;box.textContent='';
   st.hidden=list.length>0;
   if(!list.length){st.textContent='لسه مفيش ماركتات. اضغط «إضافة ماركت» وابدأ.';return}
@@ -293,38 +371,27 @@ function renderMarkets(list){
     const call=document.createElement('a');call.className='act call';call.href='tel:'+m.phone;
     call.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';call.append('اتصال');
     const wa=document.createElement('a');wa.className='act wa';wa.href=waLink(m.phone);wa.target='_blank';wa.rel='noopener';
-    wa.innerHTML='<svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 8.5c0 3 3 6 6 6l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2L9 8.5z"/></svg>';wa.append('واتساب');
+    wa.innerHTML='<img src="icons/whatsapp.png" alt="">';wa.append('واتساب');
     more.append(call,wa);
     const toggle=()=>{const o=!t.classList.contains('open');box.querySelectorAll('.tile.open').forEach(x=>{x.classList.remove('open');x.firstChild.setAttribute('aria-expanded','false')});if(o){t.classList.add('open');main.setAttribute('aria-expanded','true')}};
     main.onclick=toggle;main.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target===main){e.preventDefault();toggle()}};
     t.append(main,more);box.append(t);
   });
 }
-var loadSeq=0,editing=null,delArm=false,rendered=false,synced=false;
-function readCache(){try{return JSON.parse(saved('markets_cache')||'null')}catch(e){return null}}
+var loadSeq=0,editing=null,delArm=false,marketsData=[],ctxUid=null;
+function readCache(k){try{return JSON.parse(saved(k)||'null')}catch(e){return null}}
 function sortList(l){return l.slice().sort((a,b)=>new Date(a.created_at)-new Date(b.created_at))}
-var marketsData=readCache()||[];
-function commit(l){l=sortList(l);marketsData=l;save('markets_cache',JSON.stringify(l));loadSeq++;rendered=true;renderMarkets(l)}
-async function loadMarkets(silent){
-  const url=(window.TITA_CONFIG||{}).API_URL,st=document.getElementById('listState');
-  const cached=readCache();
-  if(cached&&!rendered){rendered=true;renderMarkets(sortList(cached))}
-  if(!url){if(!cached&&!silent){st.hidden=false;st.textContent='التطبيق لسه مش مربوط بالشيت. حط رابط Apps Script في config.js.'}return}
-  if(!cached&&!rendered&&!silent){st.hidden=false;st.textContent='جاري التحميل...'}
-  const seq=++loadSeq;
-  try{
-    const r=await fetch(url+(url.includes('?')?'&':'?')+'action=listMarkets');
-    const j=await r.json();
-    if(!j.ok)throw new Error(j.error);
-    if(seq!==loadSeq)return;
-    synced=true;
-    const fresh=sortList(j.markets),str=JSON.stringify(fresh);
-    if(!rendered||str!==saved('markets_cache')){marketsData=fresh;save('markets_cache',str);rendered=true;renderMarkets(fresh)}
-  }catch(e){
-    if(seq!==loadSeq||silent)return;
-    if(cached)toast('مفيش نت: بتشوف آخر نسخة محفوظة');
-    else if(!rendered){st.hidden=false;st.textContent='تعذر تحميل الماركتات. تأكد من النت وارجع للصفحة تاني.'}
-  }
+function boxEl(){return document.getElementById(ctxUid?'repList':'list')}
+function stEl(){return document.getElementById(ctxUid?'repState':'listState')}
+function commit(l){
+  l=sortList(l);marketsData=l;save('mc_'+(ctxUid||me.id),JSON.stringify(l));loadSeq++;renderMarkets(l);
+  if(ctxUid)document.getElementById('rCnt').textContent=l.length;else me.count=l.length;
+}
+async function loadMarkets(){
+  const st=stEl(),k='mc_'+(ctxUid||me.id),c=readCache(k),seq=++loadSeq;
+  if(c)renderMarkets(sortList(c));else{boxEl().textContent='';st.hidden=false;st.textContent='جاري التحميل...'}
+  try{const j=await api('listMarkets',{uid:ctxUid});if(seq!==loadSeq)return;commit(j.markets)}
+  catch(e){if(seq!==loadSeq)return;if(c)toast('مفيش نت: بتشوف آخر نسخة محفوظة');else{st.hidden=false;st.textContent=em(e)}}
 }
 
 // ---------- إضافة ماركت ----------
@@ -391,13 +458,11 @@ $('mSave').onclick=async()=>{
   if(!url)return err('التطبيق لسه مش مربوط بالشيت. حط رابط Apps Script في config.js.');
   const btn=$('mSave');btn.disabled=true;btn.textContent='جاري الحفظ...';err('');
   try{
-    const r=await fetch(url,{method:'POST',body:JSON.stringify({action:editing?'updateMarket':'addMarket',id:editing,name,phone,maps_url:mapsUrl})});
-    const j=await r.json();
-    if(!j.ok)throw new Error(j.error);
+    const j=await api(editing?'updateMarket':'addMarket',{id:editing,name,phone,maps_url:mapsUrl,owner_id:ctxUid});
     const wasEdit=!!editing;
     if(wasEdit)commit(marketsData.map(m=>String(m.id)===String(editing)?Object.assign({},m,{name,phone,maps_url:mapsUrl}):m));
     else if(j.market)commit(marketsData.concat(j.market));
-    if(!synced)loadMarkets(true);
+    
     closeAdd();toast(wasEdit?'تم حفظ التعديل':'تمت إضافة الماركت');
   }catch(e){
     err(e.message==='phone_invalid'?'رقم الموبايل غير صحيح.':'تعذر الحفظ. تأكد من النت وحاول تاني.');
@@ -409,17 +474,199 @@ $('mDel').onclick=async()=>{
   if(!delArm){delArm=true;b.textContent='تأكيد الحذف؟';return}
   b.disabled=true;$('mErr').textContent='';
   try{
-    const r=await fetch((window.TITA_CONFIG||{}).API_URL,{method:'POST',body:JSON.stringify({action:'deleteMarket',id:editing})});
-    const j=await r.json();if(!j.ok)throw new Error(j.error);
+    await api('deleteMarket',{id:editing});
     commit(marketsData.filter(m=>String(m.id)!==String(editing)));
-    if(!synced)loadMarkets(true);
+    
     closeAdd();toast('تم حذف الماركت');
   }catch(e){$('mErr').textContent='تعذر الحذف. تأكد من النت وحاول تاني.';delArm=false;b.textContent='حذف'}
   finally{b.disabled=false}
 };
 
-route();
-if(location.hash.replace('#','')!=='markets')loadMarkets(true);
+
+// ---------- الدخول والحساب ----------
+var token=saved('tok'),me=null,repsData=[],avTarget=null;
+try{me=token?JSON.parse(saved('me')||'null'):null}catch(e){}
+const ER={bad_login:'بيانات الدخول غلط.',name_required:'اكتب الاسم.',name_digits:'الاسم لازم يحتوي على حروف.',name_taken:'الاسم ده مستخدم، اختار اسم تاني.',phone_invalid:'رقم الموبايل غير صحيح (10 أو 11 رقم).',phone_taken:'الرقم ده مسجل قبل كده.',pass_short:'الباسورد لازم 6 حروف على الأقل.',pass_wrong:'الباسورد الحالي غلط.',too_many:'محاولات كتير. استنى شوية وجرّب تاني.',forbidden:'مش مسموح.',avatar_big:'الصورة كبيرة.',no_api:'التطبيق لسه مش مربوط بالشيت. حط رابط Apps Script في config.js.'};
+const em=e=>ER[e.message]||'تعذر الاتصال. تأكد من النت وحاول تاني.';
+async function api(action,data){
+  const url=(window.TITA_CONFIG||{}).API_URL;if(!url)throw new Error('no_api');
+  const r=await fetch(url,{method:'POST',body:JSON.stringify(Object.assign({action,token},data||{}))});
+  const j=await r.json();
+  if(!j.ok){if(j.error==='auth'&&token)logout();throw new Error(j.error)}
+  return j;
+}
+function setSession(j){token=j.token;me=j.user;save('tok',token);save('me',JSON.stringify(me))}
+function logout(){
+  token=null;me=null;repsData=[];
+  try{['tok','me'].forEach(k=>localStorage.removeItem(k));Object.keys(localStorage).filter(k=>k.slice(0,3)==='mc_').forEach(k=>localStorage.removeItem(k))}catch(e){}
+  if(!location.hash||location.hash==='#home')renderHome();else location.hash='home';
+}
+function renderHome(){
+  $('homeOut').hidden=!!me;$('homeIn').hidden=!me;$('goReps').hidden=!(me&&me.role==='admin');
+  document.querySelector('.hello').textContent=me?'أهلاً '+me.name:'تسويق تيتا';
+}
+$('goLogin').onclick=()=>location.hash='login';
+$('goSignup').onclick=()=>location.hash='signup';
+$('goAccount').onclick=()=>location.hash='account';
+$('goReps').onclick=()=>location.hash='reps';
+document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.ph!==undefined)e.target.value=e.target.value.replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/\D/g,'').slice(0,11)});
+
+// تسجيل الدخول + نسيت الباسورد (واتساب)
+$('lGo').onclick=async()=>{
+  const id=$('lId').value.trim().replace(/[٠-٩]/g,d=>AR.indexOf(d)),pw=$('lPass').value,err=m=>$('lErr').textContent=m,b=$('lGo');
+  if(!id||!pw)return err('اكتب الاسم أو الرقم والباسورد.');
+  b.disabled=true;err('');
+  try{const j=await api('login',{id,password:pw});setSession(j);$('lPass').value='';location.hash='home'}
+  catch(e){err(em(e));if(e.message==='bad_login')$('lForgot').hidden=false}
+  finally{b.disabled=false}
+};
+$('lForgot').onclick=()=>window.open('https://wa.me/201555887533?text='+encodeURIComponent('نسيت الباسورد بتاع تطبيق تسويق تيتا. الاسم/الرقم: '+$('lId').value.trim()),'_blank');
+$('lPass').onkeydown=e=>{if(e.key==='Enter')$('lGo').click()};
+
+// إنشاء حساب
+$('sGo').onclick=async()=>{
+  const name=$('sName').value.trim(),phone=$('sPhone').value,pw=$('sPass').value,err=m=>$('sErr').textContent=m,b=$('sGo');
+  if(!name)return err(ER.name_required);
+  if(!/^\d{10,11}$/.test(phone))return err(ER.phone_invalid);
+  if(pw.length<6)return err(ER.pass_short);
+  b.disabled=true;err('');
+  try{const j=await api('signup',{name,phone,password:pw});setSession(j);$('sPass').value='';location.hash='home';toast('تم إنشاء الحساب')}
+  catch(e){err(em(e))}finally{b.disabled=false}
+};
+$('sPass').onkeydown=e=>{if(e.key==='Enter')$('sGo').click()};
+
+// صفحة الحساب (حسابي / بيانات مندوب)
+const PERSON='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>';
+function tpl(p){const a=p==='a';return `
+<div class="page-head"><h1>${a?'حسابي':'بيانات المندوب'}</h1></div>
+<div class="prof"><button class="av" id="${p}Av" type="button" aria-label="تغيير الصورة">${PERSON}<img id="${p}AvImg" alt="" hidden><span class="cam">تغيير</span></button>
+<div class="cnt"><b id="${p}Cnt">–</b><span>${a?'ماركت سجّلتهم':'ماركت مسجّلين عنده'}</span></div></div>
+<label>الاسم</label><input id="${p}Name" maxlength="40">
+<label>رقم الموبايل</label><input id="${p}Phone" data-ph inputmode="numeric" maxlength="11" dir="ltr" style="text-align:right">
+${a?'<label>الباسورد الحالي (لو هتغيّره)</label><input id="aCur" type="password" autocomplete="current-password">':''}
+<label>${a?'باسورد جديد':'باسورد جديد (سيبه فاضي لو مش هتغيّره)'}</label><input id="${p}Pass" type="password" autocomplete="new-password">
+${a?'':'<label>نوع الحساب</label><select id="rRole"><option value="rep">مندوب</option><option value="admin">أدمن</option></select>'}
+<p class="err" id="${p}Err" role="alert"></p>
+<div class="row"><button class="link" id="${p}Save">حفظ</button><button class="link ghost danger" id="${a?'aOut':'rDel'}">${a?'تسجيل خروج':'حذف المندوب'}</button></div>`}
+$('v-account').innerHTML=tpl('a');$('repForm').innerHTML=tpl('r');
+function setAv(p,src){const i=$(p+'AvImg');i.hidden=!src;if(src)i.src=src;else i.removeAttribute('src')}
+function fillP(p,u){
+  if(!u)return;
+  $(p+'Name').value=u.name;$(p+'Phone').value=u.phone;$(p+'Pass').value='';$(p+'Err').textContent='';setAv(p,u.avatar);
+  $(p+'Cnt').textContent=u.count==null?'–':u.count;
+  if(p==='r')$('rRole').value=u.role;else $('aCur').value='';
+}
+async function saveProf(p){
+  const a=p==='a',err=m=>$(p+'Err').textContent=m,b=$(p+'Save');
+  const d={name:$(p+'Name').value.trim(),phone:$(p+'Phone').value,newPass:$(p+'Pass').value};
+  if(a)d.curPass=$('aCur').value;else{d.uid=ctxUid;d.role=$('rRole').value}
+  if(!d.name)return err(ER.name_required);
+  if(!/^\d{10,11}$/.test(d.phone))return err(ER.phone_invalid);
+  if(d.newPass&&d.newPass.length<6)return err(ER.pass_short);
+  if(a&&d.newPass&&!d.curPass)return err('اكتب الباسورد الحالي عشان تغيّره.');
+  b.disabled=true;err('');
+  try{
+    const j=await api(a?'updateMe':'updateUser',d);
+    if(a){me=j.user;if(j.token)token=j.token;save('tok',token);save('me',JSON.stringify(me));$('aCur').value=''}
+    else repsData=repsData.map(x=>x.id===ctxUid?Object.assign(x,j.user):x);
+    $(p+'Pass').value='';toast('تم حفظ التعديل');
+  }catch(e){err(em(e))}finally{b.disabled=false}
+}
+$('aSave').onclick=()=>saveProf('a');$('rSave').onclick=()=>saveProf('r');
+$('aOut').onclick=logout;
+$('rDel').onclick=async()=>{
+  const b=$('rDel');
+  if(!delArm){delArm=true;b.textContent='تأكيد الحذف؟ (ماركتاته هتروح لك)';return}
+  b.disabled=true;
+  try{await api('deleteUser',{uid:ctxUid});repsData=repsData.filter(x=>x.id!==ctxUid);delArm=false;b.textContent='حذف المندوب';toast('تم حذف المندوب');location.hash='reps'}
+  catch(e){$('rErr').textContent=em(e);delArm=false;b.textContent='حذف المندوب'}finally{b.disabled=false}
+};
+$('repAdd').onclick=()=>openAdd();
+
+// المناديب (للأدمن)
+async function loadReps(){
+  const st=$('repsState');
+  if(repsData.length)drawReps();else{st.hidden=false;st.textContent='جاري التحميل...'}
+  try{const j=await api('listUsers');repsData=j.users;drawReps()}catch(e){if(!repsData.length){st.hidden=false;st.textContent=em(e)}}
+}
+function drawReps(){
+  const box=$('repsList'),st=$('repsState'),l=repsData.filter(u=>u.id!==me.id);
+  box.textContent='';st.hidden=l.length>0;
+  if(!l.length){st.textContent='لسه مفيش مناديب سجّلوا.';return}
+  l.forEach(u=>{
+    const t=document.createElement('div');t.className='tile';
+    const m=document.createElement('div');m.className='tile-main';m.tabIndex=0;m.setAttribute('role','button');
+    const av=document.createElement('span');av.className='av sm';
+    if(u.avatar){const i=new Image();i.alt='';i.src=u.avatar;av.append(i)}else av.innerHTML=PERSON;
+    const info=document.createElement('div');info.className='grow';
+    const h=document.createElement('h3');h.textContent=u.name;
+    const ph=document.createElement('span');ph.className='ph';ph.textContent=u.phone+(u.role==='admin'?' • أدمن':'');
+    info.append(h,ph);
+    const d=document.createElement('div');d.className='days';const n=document.createElement('b');n.textContent=u.count;d.append(n,'ماركت');
+    m.append(av,info,d);
+    const go=()=>location.hash='rep-'+u.id;m.onclick=go;m.onkeydown=e=>{if(e.key==='Enter')go()};
+    t.append(m);box.append(t);
+  });
+}
+async function loadRep(id){
+  delArm=false;$('rDel').textContent='حذف المندوب';
+  fillP('r',repsData.find(x=>x.id===id));
+  try{const j=await api('listUsers');repsData=j.users;const u=repsData.find(x=>x.id===id);if(!u){location.hash='reps';return}fillP('r',u)}catch(e){}
+  loadMarkets();
+}
+
+// تغيير الصورة: قص مع تحريك وتكبير/تصغير
+const CB=280,cz={x:0,y:0,z:1,s:1,w:0,h:0};
+function cApply(){
+  const s=cz.s*cz.z,mx=Math.max(0,cz.w*s/2-CB/2),my=Math.max(0,cz.h*s/2-CB/2);
+  cz.x=Math.min(mx,Math.max(-mx,cz.x));cz.y=Math.min(my,Math.max(-my,cz.y));
+  $('cImg').style.transform='translate(-50%,-50%) translate('+cz.x+'px,'+cz.y+'px) scale('+s+')';
+}
+function setZ(z){cz.z=Math.min(4,Math.max(1,z));$('cZoom').value=cz.z;cApply()}
+$('aAv').onclick=()=>{avTarget='a';$('file').click()};
+$('rAv').onclick=()=>{avTarget='r';$('file').click()};
+$('file').onchange=e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const i=$('cImg');
+  i.onload=()=>{cz.w=i.naturalWidth;cz.h=i.naturalHeight;cz.s=Math.max(CB/cz.w,CB/cz.h);cz.x=cz.y=0;i.style.width=cz.w+'px';i.style.height=cz.h+'px';setZ(1);$('cropOv').classList.add('on')};
+  i.onerror=()=>toast('الملف مش صورة صالحة');
+  i.src=URL.createObjectURL(f);
+};
+const P={},cb=$('cBox');
+cb.onpointerdown=e=>{cb.setPointerCapture(e.pointerId);P[e.pointerId]=[e.clientX,e.clientY]};
+cb.onpointermove=e=>{
+  const o=P[e.pointerId];if(!o)return;
+  const ids=Object.keys(P);
+  if(ids.length===2){
+    const q=P[ids.find(k=>k!=e.pointerId)],d0=Math.hypot(o[0]-q[0],o[1]-q[1]),d1=Math.hypot(e.clientX-q[0],e.clientY-q[1]);
+    if(d0)setZ(cz.z*d1/d0);
+  }else{cz.x+=e.clientX-o[0];cz.y+=e.clientY-o[1];cApply()}
+  P[e.pointerId]=[e.clientX,e.clientY];
+};
+cb.onpointerup=cb.onpointercancel=e=>{delete P[e.pointerId]};
+cb.onwheel=e=>{e.preventDefault();setZ(cz.z*(e.deltaY<0?1.08:.93))};
+$('cZoom').oninput=e=>setZ(+e.target.value);
+$('cNo').onclick=()=>$('cropOv').classList.remove('on');
+$('cOk').onclick=async()=>{
+  const c=document.createElement('canvas');c.width=c.height=256;
+  const x=c.getContext('2d'),k=256/CB,s=cz.s*cz.z;
+  x.fillStyle='#fff';x.fillRect(0,0,256,256);
+  x.translate(128+cz.x*k,128+cz.y*k);x.scale(s*k,s*k);x.drawImage($('cImg'),-cz.w/2,-cz.h/2);
+  let q=.85,d=c.toDataURL('image/jpeg',q);
+  while(d.length>40000&&q>.4){q-=.1;d=c.toDataURL('image/jpeg',q)}
+  const p=avTarget,a=p==='a',b=$('cOk');b.disabled=true;
+  try{
+    const j=await api(a?'updateMe':'updateUser',a?{avatar:d}:{uid:ctxUid,avatar:d});
+    if(a){me=j.user;save('me',JSON.stringify(me))}else repsData=repsData.map(r=>r.id===ctxUid?Object.assign(r,j.user):r);
+    setAv(p,d);$('cropOv').classList.remove('on');toast('تم تغيير الصورة');
+  }catch(e){toast(em(e))}finally{b.disabled=false}
+};
+
+function boot(){
+  route();
+  if(token)api('me').then(j=>{me=j.user;save('me',JSON.stringify(me));renderHome()}).catch(()=>{});
+}
+boot();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
